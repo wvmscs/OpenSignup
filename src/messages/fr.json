@@ -39,7 +39,12 @@
       "full": "Complet",
       "closed": "Fermé",
       "opensInNewTab": "S’ouvre dans un nouvel onglet",
-      "embedHint": "Choisissez un créneau pour vous y inscrire dans un nouvel onglet."
+      "embedHint": "Choisissez un créneau pour vous y inscrire dans un nouvel onglet.",
+      "people": {
+        "label": "Inscriptions",
+        "person": "<b>{name}</b>{quantity, plural, =1 {} one {} many { ({quantity, number, ::group-off} de places)} other { ({quantity, number, ::group-off} places)}}{hasNote, select, yes { : <muted>{note}</muted>} other {}}",
+        "none": "Personne pour l’instant"
+      }
     },
     "slot": {
       "noValue": "(sans {label})",
@@ -70,6 +75,7 @@
       "didYouMean": "Vouliez-vous dire <suggestion>{email}</suggestion> ?",
       "emailHelp": "Nous vous enverrons par e-mail votre lien pour modifier ou annuler votre inscription{reminder, select, yes {, ainsi qu’un rappel avant votre créneau} other {}}. Sans e-mail, enregistrez le lien que nous vous montrerons après l’inscription.",
       "notesPlaceholder": "Allergies, préférences, etc.",
+      "namesShown": "Cette page montre votre nom et vos remarques à toute personne qui a le lien, mais jamais votre e-mail.",
       "seeAlternatives": "Voir les autres choix",
       "unreachable": {
         "message": "Impossible de joindre le serveur.",
@@ -384,6 +390,14 @@
         "title": "Langue",
         "legend": "Langue de la liste",
         "help": "La page et les e-mails de cette liste l’utilisent pour les boutons, les messages et les dates. Rédigez le titre et les créneaux dans la même langue. Les personnes déjà inscrites voient elles aussi la liste dans la nouvelle langue."
+      },
+      "namesOnPage": {
+        "title": "Page de la liste",
+        "legend": "Afficher les inscriptions sous chaque créneau",
+        "hidden": "Masquées",
+        "shown": "Affichées",
+        "hiddenHelp": "La page indique combien de places sont prises, pas par qui.",
+        "shownHelp": "Sous chaque créneau, la page affiche le nom et les remarques de chaque personne inscrite, visibles par toute personne qui a le lien, mais jamais son e-mail. Le formulaire d’inscription le signale avant l’inscription."
       },
       "reminders": {
         "title": "Rappels",
