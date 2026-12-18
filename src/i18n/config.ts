@@ -38,9 +38,9 @@ export type Audience = keyof typeof AUDIENCE_NAMESPACES;
  * language (`/sv`, `/sv/help`) show once it ships here.
  */
 export const SHIPPED = {
-  participant: ['en', 'sv'],
-  organizer: ['en', 'sv'],
-  site: ['en'],
+  participant: ['en', 'sv', 'fr'],
+  organizer: ['en', 'sv', 'fr'],
+  site: ['en', 'fr'],
 } as const satisfies Record<Audience, readonly CatalogLocale[]>;
 
 /**
