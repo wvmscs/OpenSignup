@@ -1,7 +1,6 @@
 /**
- * Subject lines, shared with the templates so the subject and the in-body
- * preview text can never drift apart. The participant emails' come first;
- * the sign-in email's is at the end.
+ * Subject lines. The participant emails' come first; the sign-in email's is
+ * at the end.
  *
  * The signup title comes first because that is what identifies the email in a
  * crowded inbox; the slot summary follows so two confirmations from the same
@@ -11,9 +10,9 @@
  * Each participant one takes a translator for `email.subject` in the email's language,
  * `getServerTranslator(locale, 'email.subject')`, and a slot summary made in
  * that language too (`commitmentEmailProps` in ./commitment-row.ts). `subjectOf` makes
- * each from the email's own props; the template's preview text, its `send*`
- * function and its sample in scripts/lib/email-samples.ts all go through it,
- * so a new input reaches all three at once.
+ * each from the email's own props; the email's `send*` function and its sample
+ * in scripts/lib/email-samples.ts both go through it, so a new input reaches
+ * both at once.
  */
 import type { CatalogLocale } from '@/i18n/config';
 import { getServerTranslator } from '@/i18n/server';
@@ -82,8 +81,7 @@ export const subjectOf = {
 /**
  * The sign-in email's subject, from `auth.email` in the email's language:
  * `getServerTranslator(locale, 'auth.email')`, the translator the template
- * gets. Its preview text adds the address, so it's a message of its own
- * (`auth.email.preview`), beside this one.
+ * gets.
  */
 export function signInSubject(t: Translator<'auth.email'>): string {
   return t('subject');

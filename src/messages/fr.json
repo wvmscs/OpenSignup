@@ -1047,7 +1047,6 @@
     },
     "email": {
       "subject": "Se connecter à OpenSignup",
-      "preview": "Se connecter à OpenSignup en tant que {email}",
       "heading": "Se connecter à OpenSignup",
       "intro": "Utilisez le bouton ci-dessous pour vous connecter en tant que <b>{email}</b>. Ce lien est valable {duration}.",
       "signIn": "Se connecter",

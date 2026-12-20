@@ -344,8 +344,6 @@ describe('notifyCommitmentCreated (db)', () => {
         'DU ÄR ANMÄLD Tack Dana Participant, du har anmält dig till Vårloppis. Day: lör 2 maj Start: 13:00 Role: Front desk Visa eller ändra din anmälan',
       );
       expect(flat(mail.text)).toContain('Spara det här mejlet.');
-      // The preview text inboxes show after the subject is the subject.
-      expect(mail.html).toContain(`>${mail.subject}<`);
     });
 
     it('stays English while the signup’s language has not shipped', async () => {
