@@ -1028,7 +1028,6 @@
     },
     "email": {
       "subject": "Logga in på OpenSignup",
-      "preview": "Logga in på OpenSignup som {email}",
       "heading": "Logga in på OpenSignup",
       "intro": "Klicka på knappen nedan för att logga in som <b>{email}</b>. Länken går ut om {duration}.",
       "signIn": "Logga in",

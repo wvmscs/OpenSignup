@@ -1,4 +1,3 @@
-import { subjectOf } from '../subjects';
 import { getServerTranslator } from '@/i18n/server';
 import { REMINDER_LEAD_HOURS } from '@/lib/reminder-lead';
 import { type ParticipantEmailProps, strong } from './layout';
@@ -20,7 +19,6 @@ export function CommitmentConfirmationEmail({
   signupTitle,
   manageUrl,
   slotDetails,
-  slotSummary,
   notes,
   quantity,
   promisesReminder,
@@ -33,7 +31,6 @@ export function CommitmentConfirmationEmail({
       notes={notes}
       quantity={quantity}
       manageUrl={manageUrl}
-      preview={subjectOf.confirmation({ locale, signupTitle, slotSummary })}
       heading={t('heading')}
       intro={t.rich('intro', { name: participantName, title: signupTitle, b: strong })}
       keep={t('keep', {

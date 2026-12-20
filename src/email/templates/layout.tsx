@@ -7,7 +7,6 @@ import {
   Hr,
   Html,
   Link,
-  Preview,
   Section,
   Tailwind,
   Text,
@@ -32,7 +31,7 @@ export interface ParticipantEmailProps {
   manageUrl: string;
   /** Every field value for the slot, from `slotDetails()`. */
   slotDetails: readonly SlotDetail[];
-  /** The same values on one line, from `summarizeSlotValues()`, for the preview text. */
+  /** The same values on one line, from `summarizeSlotValues()`, for the subject. */
   slotSummary: string;
   notes?: string | null;
   /** How many spots the participant took; the email says so when it's more than one. */
@@ -43,20 +42,17 @@ export interface ParticipantEmailProps {
  * Every email's frame. `locale` is the email's language, which its `<html
  * lang>` declares: a participant email's is its signup's (`localeOfSignup`), and
  * the sign-in email's is the account's at its address (`signInEmailLocale`).
+ *
+ * There is no hidden preview text (React Email's `<Preview>`): it pads the
+ * text with hundreds of zero-width characters, which also land at the top of
+ * the plain-text part, and SpamAssassin scores hidden text in a message whose
+ * Message-ID looks machine-made (FONT_INVIS_MSGID). Inboxes show the first
+ * lines of the body instead.
  */
-export function EmailLayout({
-  locale,
-  preview,
-  children,
-}: {
-  locale: CatalogLocale;
-  preview: string;
-  children: ReactNode;
-}) {
+export function EmailLayout({ locale, children }: { locale: CatalogLocale; children: ReactNode }) {
   return (
     <Html lang={locale}>
       <Head />
-      <Preview>{preview}</Preview>
       <Tailwind>
         <Body className="bg-[#f7f8fa] font-sans text-[#0b1220]">
           <Container className="mx-auto my-10 max-w-[520px] rounded-xl bg-white p-8 shadow-sm">

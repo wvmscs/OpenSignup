@@ -29,20 +29,18 @@ export function ParticipantEmailBody({
   notes,
   quantity,
   manageUrl,
-  preview,
   heading,
   intro,
   keep,
   unsubscribe,
 }: Pick<ParticipantEmailProps, 'locale' | 'slotDetails' | 'notes' | 'quantity' | 'manageUrl'> & {
-  preview: string;
   heading: ReactNode;
   intro: ReactNode;
   keep: ReactNode;
   unsubscribe?: { href: string; label: ReactNode };
 }) {
   return (
-    <EmailLayout locale={locale} preview={preview}>
+    <EmailLayout locale={locale}>
       <EmailHeading>{heading}</EmailHeading>
       <EmailIntro>{intro}</EmailIntro>
       <SlotDetailsText locale={locale} details={slotDetails} spots={quantity} />
