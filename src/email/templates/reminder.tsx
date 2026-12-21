@@ -1,4 +1,3 @@
-import { subjectOf } from '../subjects';
 import { getServerTranslator } from '@/i18n/server';
 import { strong } from './layout';
 import { ParticipantEmailBody, type SlotHolderEmailProps } from './participant-body';
@@ -13,14 +12,13 @@ export interface ReminderEmailProps extends SlotHolderEmailProps {
 }
 
 export function ReminderEmail({ changed = false, ...props }: ReminderEmailProps) {
-  const { locale, participantName, signupTitle, slotSummary, unsubscribeUrl } = props;
+  const { locale, participantName, signupTitle, unsubscribeUrl } = props;
   const t = getServerTranslator(locale, 'email.reminder');
   const slotChanged = getServerTranslator(locale, 'email.slotChanged');
   const intro = { name: participantName, title: signupTitle, b: strong };
   return (
     <ParticipantEmailBody
       {...props}
-      preview={subjectOf.reminder({ locale, signupTitle, slotSummary, changed })}
       heading={changed ? slotChanged('heading') : t('heading')}
       intro={changed ? t.rich('changed.intro', intro) : t.rich('intro', intro)}
       keep={t('keep')}

@@ -590,11 +590,6 @@ declare const messages: {
         }
       },
       "csv": {
-        "name": "Name",
-        "email": "Email",
-        "status": "Status",
-        "spots": "Spots",
-        "notes": "Notes",
         "signedUp": "Signed up",
         "fileName": "{slug}-responses.csv"
       }
@@ -1036,7 +1031,6 @@ declare const messages: {
     },
     "email": {
       "subject": "Sign in to OpenSignup",
-      "preview": "Sign in to OpenSignup as {email}",
       "heading": "Sign in to OpenSignup",
       "intro": "Click the button below to sign in as <b>{email}</b>. This link will expire in {duration}.",
       "signIn": "Sign in",

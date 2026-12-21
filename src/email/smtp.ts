@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import nodemailer, { type Transporter } from 'nodemailer';
 import type SMTPPool from 'nodemailer/lib/smtp-pool';
 import { addressOf, type EmailMessage, type EmailResult, type EmailTransport } from './transport';
@@ -102,6 +103,21 @@ function withStartTlsHint(err: unknown): unknown {
   return Object.assign(new Error(`${original}. ${STARTTLS_HINT}`, { cause: err }), { code });
 }
 
+/**
+ * A Message-ID on the domain of the address the email is from, made of the
+ * time in base 36 and 16 random hex digits: `<mjd3k9x1.a1b2c3d4e5f6a7b8@example.org>`.
+ * nodemailer's own is a UUID (`<154b33f2-f9e5-…@example.org>`), the shape
+ * SpamAssassin's FONT_INVIS_MSGID takes for bulk mail. `from` is an address
+ * or `Name <address>`; with no domain we can read from it, undefined, and
+ * nodemailer makes its own.
+ */
+export function messageIdFor(from: string, now = Date.now()): string | undefined {
+  const address = /<([^<>]*)>\s*$/.exec(from)?.[1] ?? from;
+  const domain = /@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)\s*$/.exec(address)?.[1];
+  if (!domain) return undefined;
+  return `<${now.toString(36)}.${randomBytes(8).toString('hex')}@${domain.toLowerCase()}>`;
+}
+
 export class SmtpTransport implements EmailTransport {
   private readonly transporter: Transporter;
   private readonly requireTls: boolean;
@@ -114,9 +130,11 @@ export class SmtpTransport implements EmailTransport {
 
   async send(msg: EmailMessage): Promise<EmailResult> {
     const from = addressOf(msg.from);
+    const messageId = messageIdFor(from ?? this.cfg.from);
     try {
       const info = await this.transporter.sendMail({
         from: from ?? this.cfg.from,
+        ...(messageId ? { messageId } : {}),
         replyTo: addressOf(msg.replyTo),
         // nodemailer takes the envelope sender, where bounces go, from `from`.
         // An email from another address keeps EMAIL_FROM's, as Resend does,

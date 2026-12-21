@@ -122,8 +122,6 @@ describe('MagicLinkEmail', () => {
       ].join('\n'),
     );
     expect(html).toMatch(/<html[^>]* lang="en"/);
-    // The preview text inboxes show after the subject.
-    expect(html).toContain('>Sign in to OpenSignup as pat@example.com<');
     expect(html).toContain(
       'Click the button below to sign in as <strong>pat@example.com</strong>. This link will expire in 1 hour.',
     );
@@ -157,9 +155,6 @@ describe('MagicLinkEmail', () => {
         `auth.email.copyUrl in ${locale}`,
         url,
       ].join(' '),
-    );
-    expect(html).toContain(
-      `>auth.email.preview in ${locale} {&quot;email&quot;:&quot;pat@example.com&quot;}<`,
     );
   });
 });

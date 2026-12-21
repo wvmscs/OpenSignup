@@ -587,11 +587,6 @@
         }
       },
       "csv": {
-        "name": "Name",
-        "email": "E-Mail",
-        "status": "Status",
-        "spots": "Plätze",
-        "notes": "Anmerkung",
         "signedUp": "Eingetragen",
         "fileName": "{slug}-einträge.csv"
       }
@@ -1033,7 +1028,6 @@
     },
     "email": {
       "subject": "Bei OpenSignup anmelden",
-      "preview": "Als {email} bei OpenSignup anmelden",
       "heading": "Bei OpenSignup anmelden",
       "intro": "Klick unten auf die Schaltfläche, um dich als <b>{email}</b> anzumelden. Der Link gilt {duration} lang.",
       "signIn": "Anmelden",
