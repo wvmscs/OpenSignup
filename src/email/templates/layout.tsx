@@ -44,10 +44,12 @@ export interface ParticipantEmailProps {
  * the sign-in email's is the account's at its address (`signInEmailLocale`).
  *
  * There is no hidden preview text (React Email's `<Preview>`): it pads the
- * text with hundreds of zero-width characters, which also land at the top of
- * the plain-text part, and SpamAssassin scores hidden text in a message whose
- * Message-ID looks machine-made (FONT_INVIS_MSGID). Inboxes show the first
- * lines of the body instead.
+ * text with hundreds of zero-width characters, which also landed at the top
+ * of the plain-text part. Inboxes show the first lines of the body instead.
+ *
+ * Text smaller than the body's is sized in px (`text-[12px]`), never in rem
+ * (`text-xs`): SpamAssassin takes any font size under 1rem for invisible text,
+ * which scores 2.5 as FONT_INVIS_MSGID. `emails.test.tsx` checks every email.
  */
 export function EmailLayout({ locale, children }: { locale: CatalogLocale; children: ReactNode }) {
   return (
@@ -88,7 +90,7 @@ export function EmailButton({ href, children }: { href: string; children: ReactN
   return (
     <Button
       href={href}
-      className="mt-6 inline-block rounded-lg bg-[#1f6feb] px-5 py-3 text-sm font-medium text-white no-underline"
+      className="mt-6 inline-block rounded-lg bg-[#1f6feb] px-5 py-3 text-[14px] font-medium leading-[20px] text-white no-underline"
     >
       {children}
     </Button>
@@ -148,7 +150,7 @@ export function UnsubscribeFooter({
 }) {
   const t = getServerTranslator(locale, 'email.common');
   return (
-    <Text className="mt-4 text-xs text-[#8a93a4]">
+    <Text className="mt-4 text-[12px] leading-[16px] text-[#8a93a4]">
       {t('stillConfirmed')}{' '}
       <Link href={href} className="text-[#8a93a4] underline">
         {children}
