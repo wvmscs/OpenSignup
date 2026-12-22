@@ -741,6 +741,7 @@
   "auth.confirm.signingIn": "Signing in…",
   "auth.confirm.differentEmail": "Use a different email",
   "auth.email.subject": "Sign in to OpenSignup",
+  "auth.email.preview": "Sign in to OpenSignup as {email}",
   "auth.email.heading": "Sign in to OpenSignup",
   "auth.email.intro": "Click the button below to sign in as <b>{email}</b>. This link will expire in {duration}.",
   "auth.email.signIn": "Sign in",

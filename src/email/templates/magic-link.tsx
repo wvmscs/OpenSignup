@@ -18,7 +18,10 @@ export interface MagicLinkEmailProps {
   codeExpiresInMinutes: number;
 }
 
-/** The sign-in email. Its subject is `signInSubject` in ../subjects.ts. */
+/**
+ * The sign-in email. Its subject is `signInSubject` in ../subjects.ts; its
+ * preview names the address too, so it's a message of its own.
+ */
 export function MagicLinkEmail({
   locale,
   url,
@@ -29,7 +32,7 @@ export function MagicLinkEmail({
 }: MagicLinkEmailProps) {
   const t = getServerTranslator(locale, 'auth.email');
   return (
-    <EmailLayout locale={locale}>
+    <EmailLayout locale={locale} preview={t('preview', { email })}>
       <EmailHeading>{t('heading')}</EmailHeading>
       <EmailIntro>
         {t.rich('intro', {

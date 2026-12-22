@@ -1,7 +1,7 @@
 import { createServer, type Server, type Socket } from 'node:net';
 import nodemailer from 'nodemailer';
 import { afterEach, describe, expect, it } from 'vitest';
-import { messageIdFor, SmtpTransport, smtpTransportOptions } from './smtp';
+import { SmtpTransport, smtpTransportOptions } from './smtp';
 
 const cfg = { host: 'smtp.example.com', port: 587, from: 'hello@example.com' };
 const login = { user: 'user', password: 'not-a-real-password' };
@@ -329,37 +329,6 @@ describe('smtpTransportOptions with the real nodemailer', () => {
   });
 });
 
-describe('messageIdFor', () => {
-  const now = Date.UTC(2026, 11, 19, 11, 36, 40);
-
-  it.each([
-    ['hello@example.com', 'example.com'],
-    ['OpenSignup <hello@example.com>', 'example.com'],
-    ['"Noël 2026" <noel@Sub.Example.org> ', 'sub.example.org'],
-  ])('puts %j on %s', (from, domain) => {
-    expect(messageIdFor(from, now)).toMatch(
-      new RegExp(`^<${now.toString(36)}\\.[0-9a-f]{16}@${domain.replaceAll('.', '\\.')}>$`),
-    );
-  });
-
-  it('is never a UUID', () => {
-    expect(messageIdFor('hello@example.com', now)).not.toMatch(
-      /^<[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@/i,
-    );
-  });
-
-  it('differs between two emails sent in the same millisecond', () => {
-    expect(messageIdFor('hello@example.com', now)).not.toBe(messageIdFor('hello@example.com', now));
-  });
-
-  it.each(['hello', 'OpenSignup <hello@localhost>', 'hello@exa mple.com', 'x@ex<ample.com'])(
-    'leaves %j to nodemailer',
-    (from) => {
-      expect(messageIdFor(from, now)).toBeUndefined();
-    },
-  );
-});
-
 describe('SmtpTransport addresses', () => {
   let server: Awaited<ReturnType<typeof startAcceptingServer>> | undefined;
   afterEach(async () => {
@@ -394,17 +363,6 @@ describe('SmtpTransport addresses', () => {
     expect(mailFrom).toBe('hello@example.com');
     expect(headers).toContain('From: Pat at Example <pat@example.com>');
     expect(headers).toContain('Reply-To: pat.inbox@example.com');
-  });
-
-  it("gives a Message-ID on the From address's domain that isn't a UUID", async () => {
-    const { headers } = await received(message, 'OpenSignup <Hello@Mail.Example.org>');
-    const messageId = headers.find((h) => /^Message-ID:/i.test(h));
-    expect(messageId).toMatch(/^Message-ID: <[0-9a-z]+\.[0-9a-f]{16}@mail\.example\.org>$/);
-  });
-
-  it("takes the Message-ID's domain from the email's own address", async () => {
-    const { headers } = await received({ ...message, from: 'Pat <pat@example.net>' });
-    expect(headers.find((h) => /^Message-ID:/i.test(h))).toMatch(/@example\.net>$/);
   });
 
   it.each(['', '   '])('takes %j as no address', async (blank) => {

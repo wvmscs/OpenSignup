@@ -133,25 +133,29 @@ describe('each email, from the catalogs as the web process gets them', () => {
 });
 
 /**
- * Characters a reader never sees. React Email's `<Preview>` padded its hidden
- * text with hundreds of them, in the HTML and at the top of the plain text,
- * and SpamAssassin scores hidden text (FONT_INVIS_MSGID). A no-break space is
- * not here: times and dates are written with one.
+ * The preview text an email's HTML carries, the line inboxes show after the
+ * subject: the text at the start of React Email's hidden preview block,
+ * unescaped.
  */
-const INVISIBLE = /[\u00ad\u034f\u200b-\u200f\u2060\ufeff]/;
+function previewText(html: string): string | undefined {
+  const preview = /<div style="display:none[^"]*">([^<]*)</.exec(html)?.[1];
+  return preview
+    ?.replaceAll('&#x27;', "'")
+    .replaceAll('&quot;', '"')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+}
 
-describe('every email', () => {
-  it.each(emailSamples.map((sample) => [sample.name, sample] as const))(
-    'hides no text in %s',
-    async (_name, { element }) => {
-      const { html, text } = await render(element, { web: false });
-      expect(html).not.toMatch(/display:\s*none|opacity:\s*0[;"]|max-height:\s*0[;"]/);
-      expect(html).not.toMatch(INVISIBLE);
-      expect(text).not.toMatch(INVISIBLE);
-      // The plain text starts with what the HTML shows first.
-      expect(text.trimStart()).toMatch(/^OpenSignup\n/);
-    },
-  );
+describe('each participant email', () => {
+  it.each(
+    emailSamples
+      .filter(({ name }) => !name.startsWith('magic-link'))
+      .map((sample) => [sample.name, sample] as const),
+  )('previews %s with its subject', async (_name, { element, subject }) => {
+    const { html } = await render(element, { web: false });
+    expect(previewText(html)).toBe(subject);
+  });
 });
 
 /**

@@ -42,7 +42,8 @@ How it looks in place, under `<repo root>/translation-review/`:
   and `reminder.txt`). Each `.txt` starts with a `Subject:` line: the email's
   subject as it's sent, from `email.subject` in the catalog (the word
   "Subject:" is the file's, not the email's). The "OpenSignup" below it is the
-  product's name, the same in every language. The sign-in email is there
+  product's name, the same in every language. In the `.html` the subject is
+  the hidden preview text just before `<body>`. The sign-in email is there
   too, as `magic-link` and `magic-link-<code>`: it's organizer text
   (`auth.email`), in the language of the account it goes to.
 - For organizer text on other screens: <where the translator saved the

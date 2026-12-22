@@ -953,6 +953,8 @@ describe('selectDueReminders (db)', () => {
       expect(flat(inSwedish?.text)).toContain(
         'Du får fortfarande en bekräftelse om du anmäler dig till något nytt. Stäng av påminnelser om Vårloppis http',
       );
+      // The preview text inboxes show after the subject is the subject.
+      expect(inSwedish?.html).toContain(`>${inSwedish?.subject}<`);
     } finally {
       send.mockRestore();
     }
